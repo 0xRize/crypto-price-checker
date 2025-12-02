@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <div class="header">
+      <div class="title-group">
+        <h3>🚀 Coin Pulse</h3>
+        <span id="sourceBadge" class="source-badge hidden">SOURCE</span>
+        <div id="statusIndicator" class="status-dot"></div>
+      </div>
+      <button id="themeBtn" class="icon-btn">☀️</button>
+    </div>
+    
+    <div class="input-wrapper">
+      <input type="text" id="symbolInput" placeholder="SEARCH (e.g. MX, BTC)" autocomplete="off">
+      <ul id="suggestions" class="hidden"></ul>
+    </div>
+
+    <div class="quick-search">
+      <span class="quick-tag" data-symbol="BTC">BTC</span>
+      <span class="quick-tag" data-symbol="ETH">ETH</span>
+      <span class="quick-tag" data-symbol="SOL">SOL</span>
+      <span class="quick-tag" data-symbol="BNB">BNB</span>
+      <span class="quick-tag" data-symbol="OKB">OKB</span>
+      <span class="quick-tag" data-symbol="DOGE">DOGE</span>
+    </div>
+
+    <div id="resultArea" class="hidden">
+      <div class="price-header">
+        <div>
+          <h2 id="priceDisplay">--</h2>
+          <p id="symbolDisplay">--</p>
+        </div>
+        <div class="percent-box">
+          <span id="percentDisplay" class="badge">--%</span>
+          <span class="period-label">24H Change</span>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="time-selector">
+          <button class="time-btn" data-interval="1m">1m</button>
+          <button class="time-btn" data-interval="5m">5m</button>
+          <button class="time-btn" data-interval="15m">15m</button>
+          <button class="time-btn" data-interval="30m">30m</button>
+          <button class="time-btn active" data-interval="1h">1H</button>
+          <button class="time-btn" data-interval="4h">4H</button>
+          <button class="time-btn" data-interval="1d">1D</button>
+          <button class="time-btn" data-interval="1w">1W</button>
+          <button class="time-btn" data-interval="1M">1M</button>
+        </div>
+
+        <div class="canvas-container">
+          <div id="chartHud" class="chart-hud hidden">
+            <span class="hud-time" id="hudTime">--</span>
+            <span class="hud-data">
+              O:<span id="hudOpen">--</span>
+              H:<span id="hudHigh">--</span>
+              L:<span id="hudLow">--</span>
+              C:<span id="hudClose">--</span>
+              Chg:<span id="hudChange">--</span>
+            </span>
+          </div>
+          <canvas id="klineChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <p id="loadingMsg">正在连接交易所...</p>
+    <p id="errorMsg" class="hidden"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
